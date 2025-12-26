@@ -1,0 +1,76 @@
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body { scroll-behavior:smooth; }
+
+/* NAVBAR */
+header { background:#232f3e; padding:1rem 2rem; position:sticky; top:0; z-index:1000; }
+nav { display:flex; justify-content:space-between; align-items:center; }
+nav .logo img { width:150px; cursor:pointer; }
+nav .nav-links { list-style:none; display:flex; gap:2rem; }
+nav .nav-links li a { color:#fff; text-decoration:none; font-weight:500; transition:0.3s; }
+nav .nav-links li a:hover { color:#ff9900; }
+.burger { display:none; cursor:pointer; color:#fff; font-size:1.5rem; }
+
+/* SECTION COMMON */
+section { opacity:0; transform: translateY(30px); transition:all 0.8s ease-out; padding:80px 10%; }
+section.visible { opacity:1; transform: translateY(0); }
+h2 { font-size:2rem; margin-bottom:1rem; text-align:center; }
+p { color:#555; margin-bottom:1rem; text-align:center; }
+
+/* HOME */
+.home-section { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2rem; background:#f5f5f5; }
+.home-content { flex:1 1 400px; min-width:300px; }
+.home-content h1 { font-size:2.5rem; margin-bottom:1rem; }
+.home-content p { margin-bottom:2rem; }
+.btn { padding:0.8rem 1.5rem; background:#ff9900; color:#fff; border:none; border-radius:5px; cursor:pointer; text-decoration:none; transition:0.3s; display:inline-block; }
+.btn:hover { background:#e68a00; box-shadow:0 0 15px #ff9900; }
+.home-image { flex:1 1 400px; min-width:300px; text-align:center; }
+.home-image img { width:100%; max-width:500px; border-radius:10px; transition:transform 0.3s; }
+.home-image img:hover { transform: scale(1.05); }
+
+/* DISCOVER CARDS */
+.discover-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+.card { display:block; background:#fff; padding:1rem; border-radius:10px; text-align:center; box-shadow:0 0 10px rgba(0,0,0,0.1); transition:transform 0.3s,box-shadow 0.3s; text-decoration:none; color:#000; }
+.card:hover { transform: translateY(-5px) scale(1.05) rotate(-1deg); box-shadow:0 8px 25px rgba(0,0,0,0.2); }
+.card img { width:100%; border-radius:10px; margin-bottom:1rem; }
+
+/* ABOUT */
+.about-section { display:flex; flex-wrap:wrap; gap:2rem; align-items:center; }
+.about-image { flex:1 1 400px; text-align:center; }
+.about-image img { width:100%; max-width:500px; border-radius:10px; object-fit:cover; }
+.about-content { flex:1 1 400px; }
+
+/* JOIN CARDS */
+.join-section { background:#f9f9f9; text-align:center; }
+.join-cards { display:flex; flex-wrap:wrap; gap:2rem; justify-content:center; margin-top:2rem; }
+.join-card { display:block; background:#fff; padding:1.5rem; border-radius:10px; width:250px; box-shadow:0 0 10px rgba(0,0,0,0.1); transition:transform 0.3s,box-shadow 0.3s; text-decoration:none; color:#000; }
+.join-card:hover { transform: translateY(-5px) scale(1.05) rotate(-1deg); box-shadow:0 8px 25px rgba(0,0,0,0.2); }
+.join-card i { font-size:2rem; color:#ff9900; margin-bottom:0.8rem; }
+
+/* PUZZLE */
+.puzzle-section { background:#e8f5e9; text-align:center; }
+.puzzle-container { display:grid; grid-template-columns:repeat(2,200px); grid-template-rows:repeat(2,200px); gap:5px; justify-content:center; margin:2rem 0; }
+.puzzle-piece { width:200px; height:200px; cursor:grab; border:2px solid #ccc; background-size:400px 400px; background-repeat:no-repeat; transition:transform 0.3s, box-shadow 0.3s; }
+.puzzle-piece:active { transform: scale(1.05); box-shadow:0 5px 20px rgba(0,0,0,0.3); }
+
+/* CONTACT */
+.contact-section { background:#f5f5f5; text-align:center; }
+.contact-info p { margin-bottom:1rem; font-size:1.1rem; color:#333; }
+.contact-info i { color:#ff9900; margin-right:0.5rem; }
+.contact-form { display:flex; flex-direction:column; gap:1rem; max-width:500px; margin:auto; }
+.contact-form input, .contact-form textarea { padding:0.8rem; border:1px solid #ccc; border-radius:5px; }
+.contact-form button { padding:0.8rem; background:#ff9900; color:#fff; border:none; cursor:pointer; border-radius:5px; transition:0.3s; }
+.contact-form button:hover { background:#e68a00; }
+
+/* FOOTER */
+footer { background:#232f3e; color:#fff; text-align:center; padding:1rem; }
+
+/* RESPONSIVE */
+@media screen and (max-width:768px){
+  .home-section, .about-section { flex-direction:column; text-align:center; }
+  .burger { display:block; }
+  .nav-links { display:none; flex-direction:column; gap:1rem; background:#232f3e; position:absolute; top:70px; right:0; width:200px; padding:1rem; border-radius:5px; }
+  .nav-links.nav-active { display:flex; }
+  .puzzle-container { grid-template-columns:repeat(2,150px); grid-template-rows:repeat(2,150px); }
+  .puzzle-piece { width:150px; height:150px; }
+}
